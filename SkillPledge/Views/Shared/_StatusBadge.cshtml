@@ -1,0 +1,13 @@
+@model SkillPledge.Models.ProjectStatus
+
+@{
+    var badgeClass = Model switch
+    {
+        SkillPledge.Models.ProjectStatus.Open => "text-bg-success",
+        SkillPledge.Models.ProjectStatus.InProgress => "text-bg-primary",
+        SkillPledge.Models.ProjectStatus.Completed => "text-bg-secondary",
+        _ => "text-bg-light"
+    };
+}
+
+<span class="badge @badgeClass">@Model</span>
